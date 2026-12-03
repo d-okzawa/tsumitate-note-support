@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>お問い合わせ | つみたてノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // アプリの「お問い合わせ」は contact.html?v=<アプリのバージョン>&d=<機種 iOSのバージョン> を開く。
+    // ここで Google フォームの事前入力 URL を組み立てて、すぐに転送する。
+    // フォームの URL と項目（entry）はこのファイルの中だけに持つ。フォームを差し替えたら、ここだけを直して
+    // npm run publish:support で反映する（アプリの作り直しは不要）。
+    (function () {
+      var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScbtwh422bceaLtZjBI4_KHTFsPPIPyy2Jr3W4LcIYFq94cBw/viewform';
+      var ENTRY_APP_VERSION = 'entry.1868868658';
+      var ENTRY_DEVICE = 'entry.110753012';
+
+      function param(name) {
+        try {
+          var v = new URLSearchParams(window.location.search).get(name);
+          return v ? v.trim().slice(0, 100) : '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      var url = FORM_URL;
+      var v = param('v');
+      var d = param('d');
+      if (v || d) {
+        url += '?usp=pp_url';
+        if (v) url += '&' + ENTRY_APP_VERSION + '=' + encodeURIComponent(v);
+        if (d) url += '&' + ENTRY_DEVICE + '=' + encodeURIComponent(d);
+      }
+      window.location.replace(url);
+      document.addEventListener('DOMContentLoaded', function () {
+        var a = document.getElementById('form-link');
+        if (a) a.href = url;
+      });
+    })();
+  </script>
+</head>
+<body>
+<main>
+  <header class="site"><img src="icon.png" alt=""><a href="./">つみたてノート</a></header>
+  <h1>お問い合わせ</h1>
+  <p>お問い合わせフォームを開いています。自動で切り替わらない場合は、次のリンクを押してください。</p>
+  <p class="box"><a id="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLScbtwh422bceaLtZjBI4_KHTFsPPIPyy2Jr3W4LcIYFq94cBw/viewform" rel="noopener">お問い合わせフォーム（Google フォーム）</a><br><span class="meta">メールアドレスの入力は不要です。</span></p>
+  <footer>© つみたてノート</footer>
+</main>
+</body>
+</html>
